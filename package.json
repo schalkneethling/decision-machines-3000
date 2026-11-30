@@ -11,7 +11,12 @@
     "deploy:varlock": "varlock-wrangler deploy",
     "prepare": "vp config",
     "codegen": "varlock codegen",
-    "sample-images": "node scripts/sample-images.ts"
+    "sample-images": "node scripts/sample-images.ts",
+    "lint:styles": "stylelint \"**/*.{css,scss}\" --allow-empty-input",
+    "lint:styles:fix": "stylelint \"**/*.{css,scss}\" --allow-empty-input --fix",
+    "lint:html": "node scripts/lint-html.mjs \"**/*.html\"",
+    "env:load": "varlock load",
+    "quality": "vp check && vp test --passWithNoTests && npm run lint:styles && npm run lint:html && npm run env:load"
   },
   "dependencies": {
     "@typesafe-ai/sdk": "^0.7.0",
@@ -20,12 +25,17 @@
   },
   "devDependencies": {
     "@cloudflare/vite-plugin": "^1.67.0",
+    "@schalkneethling/stylelint-plugin-css-property-type-validator": "^0.1.0-beta.1",
     "@types/node": "^26.6.5",
     "@varlock/1password-plugin": "^2.0.6",
     "@varlock/cloudflare-integration": "^1.6.3",
     "happy-dom": "^21.0.4",
+    "html-validate": "^11.24.0",
+    "stylelint": "^18.1.0",
+    "stylelint-config-standard": "^41.1.0",
+    "stylelint-plugin-use-baseline": "^1.5.0",
     "typescript": "~7.0.2",
-    "varlock": "^1.24.0",
+    "varlock": "^1.25.0",
     "vite": "npm:@voidzero-dev/vite-plus-core@1.4.0",
     "vite-plus": "1.4.0",
     "wrangler": "^4.151.3"

@@ -40,3 +40,12 @@ dist-ssr
 # Git worktrees that Claude Code creates for parallel agents. They are separate checkouts,
 # so they must not be linted, formatted, or shown as untracked in this repository.
 .claude/worktrees/
+# calavera:artifact-cache:start
+.calavera/cache/
+# calavera:artifact-cache:end
+
+# Varlock
+# Varlock recommends committing non-local .env.* files.
+# Review broader existing ignore rules before opting into that convention.
+.env.local
+.env.*.local

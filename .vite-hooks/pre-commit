@@ -1,1 +1,4 @@
+# calavera:skill-protected-branch-guard:start
+node .agents/skills/protected-branch-guard/scripts/guard.mjs commit main
+# calavera:skill-protected-branch-guard:end
 vp staged

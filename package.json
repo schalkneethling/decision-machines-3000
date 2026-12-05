@@ -20,15 +20,15 @@
   },
   "dependencies": {
     "@typesafe-ai/sdk": "^0.7.0",
-    "undici": "^8.12.3",
+    "undici": "^8.12.4",
     "zod": "^4.6.7"
   },
   "devDependencies": {
     "@cloudflare/vite-plugin": "^1.67.0",
     "@schalkneethling/stylelint-plugin-css-property-type-validator": "^0.1.0-beta.1",
-    "@types/node": "^26.6.5",
+    "@types/node": "^26.6.6",
     "@varlock/1password-plugin": "^2.0.6",
-    "@varlock/cloudflare-integration": "^1.6.3",
+    "@varlock/cloudflare-integration": "^1.6.4",
     "happy-dom": "^21.0.4",
     "html-validate": "^11.24.0",
     "stylelint": "^18.1.0",
@@ -41,6 +41,9 @@
     "wrangler": "^4.151.3"
   },
   "overrides": {
+    "@schalkneethling/stylelint-plugin-css-property-type-validator": {
+      "stylelint": "$stylelint"
+    },
     "vite": "npm:@voidzero-dev/vite-plus-core@1.4.0"
   },
   "devEngines": {

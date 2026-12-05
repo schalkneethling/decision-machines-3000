@@ -1,0 +1,128 @@
+{
+  "version": 1,
+  "profile": "default",
+  "integrations": [
+    "editorconfig",
+    "html-validate",
+    "varlock",
+    "stylelint",
+    "stylelint-standard",
+    "stylelint-baseline",
+    "css-property-type-validator"
+  ],
+  "files": [
+    ".editorconfig",
+    ".stylelintrc.json",
+    ".htmlvalidate.json",
+    ".htmlvalidateignore",
+    "scripts/lint-html.mjs"
+  ],
+  "managedFiles": [
+    {
+      "path": ".editorconfig",
+      "hash": "3a15156"
+    },
+    {
+      "path": ".stylelintrc.json",
+      "hash": "dcc61b3"
+    },
+    {
+      "path": ".htmlvalidate.json",
+      "hash": "a3de4ea"
+    },
+    {
+      "path": ".htmlvalidateignore",
+      "hash": "dd461d9"
+    },
+    {
+      "path": "scripts/lint-html.mjs",
+      "hash": "0575954"
+    }
+  ],
+  "aiArtifacts": [
+    {
+      "type": "skill",
+      "name": "frontend-engineering",
+      "source": "skill-frontend-engineering",
+      "path": ".agents/skills/frontend-engineering",
+      "hash": "c4b98ee"
+    },
+    {
+      "type": "skill",
+      "name": "frontend-security",
+      "source": "skill-frontend-security",
+      "path": ".agents/skills/frontend-security",
+      "hash": "d96b494"
+    },
+    {
+      "type": "skill",
+      "name": "frontend-testing",
+      "source": "skill-frontend-testing",
+      "path": ".agents/skills/frontend-testing",
+      "hash": "6a9da71"
+    },
+    {
+      "type": "skill",
+      "name": "more-secure-dependabot-config",
+      "source": "skill-more-secure-dependabot-config",
+      "path": ".agents/skills/more-secure-dependabot-config",
+      "hash": "43c7f11"
+    },
+    {
+      "type": "skill",
+      "name": "code-review",
+      "source": "skill-code-review",
+      "path": ".agents/skills/code-review",
+      "hash": "8bbc11e"
+    },
+    {
+      "type": "skill",
+      "name": "protected-branch-guard",
+      "source": "skill-protected-branch-guard",
+      "path": ".agents/skills/protected-branch-guard",
+      "hash": "ae66f6a"
+    }
+  ],
+  "aiWiring": [
+    {
+      "artifact": "skill-protected-branch-guard",
+      "viteHooks": {
+        "pre-commit": "node .agents/skills/protected-branch-guard/scripts/guard.mjs commit main",
+        "prepare-commit-msg": "node .agents/skills/protected-branch-guard/scripts/guard.mjs commit main",
+        "pre-push": "node .agents/skills/protected-branch-guard/scripts/guard.mjs pre-push main"
+      },
+      "claudeCode": {
+        "SessionStart": [
+          {
+            "hooks": [
+              {
+                "type": "command",
+                "command": "node \"$CLAUDE_PROJECT_DIR/.agents/skills/protected-branch-guard/scripts/guard.mjs\" session-start main",
+                "timeout": 10
+              }
+            ]
+          }
+        ],
+        "PreToolUse": [
+          {
+            "matcher": "Write|Edit|MultiEdit|NotebookEdit",
+            "hooks": [
+              {
+                "type": "command",
+                "command": "node \"$CLAUDE_PROJECT_DIR/.agents/skills/protected-branch-guard/scripts/guard.mjs\" claude-pre-tool-use main",
+                "timeout": 10
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ],
+  "gitignoreBlocks": [
+    {
+      "integration": "artifact-cache",
+      "lines": [".calavera/cache/"]
+    }
+  ],
+  "qualityScript": "vp check && vp test --passWithNoTests && npm run lint:styles && npm run lint:html && npm run env:load"
+}

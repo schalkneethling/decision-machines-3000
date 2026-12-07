@@ -26,7 +26,7 @@
   "devDependencies": {
     "@cloudflare/vite-plugin": "^1.70.2",
     "@schalkneethling/stylelint-plugin-css-property-type-validator": "^0.1.0-beta.1",
-    "@types/node": "^26.6.6",
+    "@types/node": "^26.6.11",
     "@varlock/1password-plugin": "^2.0.6",
     "@varlock/cloudflare-integration": "^1.6.4",
     "happy-dom": "^21.0.4",

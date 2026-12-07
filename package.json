@@ -24,7 +24,7 @@
     "zod": "^4.6.7"
   },
   "devDependencies": {
-    "@cloudflare/vite-plugin": "^1.70.2",
+    "@cloudflare/vite-plugin": "^1.72.0",
     "@schalkneethling/stylelint-plugin-css-property-type-validator": "^0.1.0-beta.1",
     "@types/node": "^26.6.6",
     "@varlock/1password-plugin": "^2.0.6",
